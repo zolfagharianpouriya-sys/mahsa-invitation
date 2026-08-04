@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>مهسا جونم میای بریم بیرون؟ 💖</title>
+    <style>
+        /* Reset & Base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Vazir', 'Segoe UI', Tahoma, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 30px 24px;
+            max-width: 420px;
+            width: 100%;
+            min-height: 500px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        /* Page system */
+        .page {
+            display: none;
+            animation: fadeSlide 0.5s ease;
+        }
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeSlide {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Typography */
+        h1 {
+            font-size: 24px;
+            color: #2d3748;
+            text-align: center;
+            margin-bottom: 8px;
+        }
+        h2 {
+            font-size: 20px;
+            color: #2d3748;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        p {
+            font-size: 18px;
+            color: #4a5568;
+            text-align: center;
+            margin: 16px 0;
+            line-height: 1.8;
+        }
+        .subtitle {
+            font-size: 16px;
+            color: #718096;
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        /* Emoji decorations */
+        .emoji-big {
+            font-size: 48px;
+            display: block;
+            text-align: center;
+            margin: 10px 0 20px;
+        }
+
+        /* Buttons */
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-top: 20px;
+        }
+
+        .btn-group-row {
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+        }
+        .btn-group-row .btn {
+            flex: 1;
+        }
+
+        .btn {
+            padding: 16px 20px;
+            border: none;
+            border-radius: 16px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            color: white;
+            text-align: center;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        .btn-yes:hover {
+            box-shadow: 0 6px 25px rgba(245, 87, 108, 0.4);
+        }
+
+        .btn-no {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+        .btn-no:hover {
+            box-shadow: 0 6px 25px rgba(79, 172, 254, 0.4);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .btn-primary:hover {
+            box-shadow: 0 6px 25px rgba(118, 75, 162, 0.4);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+        }
+        .btn-success:hover {
+            box-shadow: 0 6px 25px rgba(56, 239, 125, 0.4);
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, #f7971e 0%, #ffd200 100%);
+            color: #2d3748;
+        }
+        .btn-warning:hover {
+            box-shadow: 0 6px 25px rgba(255, 210, 0, 0.4);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%);
+        }
+        .btn-danger:hover {
+            box-shadow: 0 6px 25px rgba(235, 51, 73, 0.4);
+        }
+
+        .btn-whatsapp {
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            font-size: 20px;
+            padding: 18px;
+        }
+        .btn-whatsapp:hover {
+            box-shadow: 0 6px 25px rgba(37, 211, 102, 0.5);
+        }
+
+        .btn-outline {
+            background: white;
+            color: #2d3748;
+            border: 2px solid #e2e8f0;
+            box-shadow: none;
+        }
+        .btn-outline:hover {
+            border-color: #667eea;
+            background: #f7fafc;
+        }
+
+        .btn-sm {
+            padding: 12px 16px;
+            font-size: 15px;
+        }
+
+        /* Day selection grid */
+        .day-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin: 16px 0;
+        }
+        .day-grid .btn {
+            padding: 12px 8px;
+            font-size: 14px;
+            border-radius: 12px;
+        }
+        .day-grid .btn.selected {
+            border: 3px solid #f5576c;
+            box-shadow: 0 0 0 3px rgba(245, 87, 108, 0.3);
+        }
+
+        .day-grid .btn-start {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+        }
+        .day-grid .btn-end {
+            background: linear-gradient(135deg, #f7971e 0%, #ffd200 100%);
+            color: #2d3748;
+        }
+        .day-grid .btn-day {
+            background: #edf2f7;
+            color: #2d3748;
+        }
+        .day-grid .btn-day.selected {
+            background: #667eea;
+            color: white;
+        }
+
+        /* Result section */
+        .result-box {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            border-radius: 20px;
+            padding: 24px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        .result-box p {
+            color: #2d3748;
+            font-size: 20px;
+            margin: 8px 0;
+        }
+        .result-box .highlight {
+            font-weight: 700;
+            color: #e53e3e;
+        }
+
+        .reset-btn {
+            background: #e2e8f0;
+            color: #2d3748;
+            padding: 12px;
+            border-radius: 16px;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 16px;
+            transition: all 0.2s;
+        }
+        .reset-btn:hover {
+            background: #cbd5e0;
+        }
+
+        /* Loading animation */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 10px;
+            font-size: 16px;
+            color: #25D366;
+        }
+        .loading.show {
+            display: block;
+        }
+
+        /* Responsive */
+        @media (max-width: 380px) {
+            .container { padding: 20px 16px; }
+            h1 { font-size: 20px; }
+            .btn { font-size: 16px; padding: 14px 16px; }
+            .day-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" id="app">
+
+    <!-- ========== PAGE 1: سوال اول ========== -->
+    <div class="page active" id="page1">
+        <span class="emoji-big">💕</span>
+        <h1>مهسا جونم میای بریم بیرون؟</h1>
+        <p class="subtitle">یه قرار قشنگ فقط برای تو</p>
+        <div class="btn-group">
+            <button class="btn btn-yes" onclick="goToPage2()">آره 😍</button>
+            <button class="btn btn-no" id="noBtn" onclick="handleNo()">نه 😅</button>
+        </div>
+        <p id="noMessage" style="color: #e53e3e; font-weight: 600; min-height: 30px; margin-top: 12px;"></p>
+    </div>
+
+    <!-- ========== PAGE 2: انتخاب مکان ========== -->
+    <div class="page" id="page2">
+        <span class="emoji-big">🤔</span>
+        <h2>دوست داری کجا بریم؟</h2>
+        <p class="subtitle">هر جا که دوست داری، من با توام ❤️</p>
+        <div class="btn-group">
+            <button class="btn btn-primary" onclick="selectPlace('مسافرت')">✈️ مسافرت</button>
+            <button class="btn btn-success" onclick="selectPlace('مال گردی')">🛍️ مال گردی</button>
+            <button class="btn btn-warning" onclick="selectPlace('رستوران')">🍽️ رستوران</button>
+            <button class="btn btn-danger" onclick="selectPlace('زرند')">🏔️ زرند</button>
+        </div>
+        <button class="reset-btn" onclick="resetAll()">↺ شروع مجدد</button>
+    </div>
+
+    <!-- ========== PAGE 3: انتخاب روزها ========== -->
+    <div class="page" id="page3">
+        <span class="emoji-big">📅</span>
+        <h2>چه روزی بریم؟</h2>
+        <p class="subtitle">روز <strong>شروع</strong> و روز <strong>پایان</strong> رو انتخاب کن</p>
+        
+        <div class="day-grid" id="dayGrid">
+            <!-- روزها توسط جاوااسکریپت ساخته میشن -->
+        </div>
+        
+        <div style="display: flex; gap: 10px; margin: 12px 0;">
+            <div style="flex:1; background:#e6fffa; border-radius:12px; padding:10px; text-align:center;">
+                <span style="font-size:14px; color:#2d3748;">شروع:</span><br>
+                <span id="startDayDisplay" style="font-weight:700; color:#11998e;">-</span>
+            </div>
+            <div style="flex:1; background:#fffff0; border-radius:12px; padding:10px; text-align:center;">
+                <span style="font-size:14px; color:#2d3748;">پایان:</span><br>
+                <span id="endDayDisplay" style="font-weight:700; color:#f7971e;">-</span>
+            </div>
+        </div>
+
+        <button class="btn btn-primary" id="confirmDaysBtn" onclick="confirmDays()" disabled style="width:100%;">
+            ✅ تایید روزها
+        </button>
+        <button class="reset-btn" onclick="resetAll()">↺ شروع مجدد</button>
+    </div>
+
+    <!-- ========== PAGE 4: نتیجه نهایی ========== -->
+    <div class="page" id="page4">
+        <span class="emoji-big">🎉</span>
+        <div class="result-box">
+            <p>پس <span class="highlight" id="resultDays">...</span></p>
+            <p>میریم با هم <span class="highlight" id="resultPlace">...</span></p>
+            <p style="font-size:22px;">آماده باش بریم 🥳</p>
+        </div>
+        <div style="text-align:center; margin: 16px 0;">
+            <span style="font-size:60px;">💑</span>
+        </div>
+        
+        <!-- دکمه ارسال به واتساپ -->
+        <button class="btn btn-whatsapp" onclick="sendToWhatsApp()" style="width:100%;">
+            📱 ارسال نتیجه برای پوریا جونم
+        </button>
+        
+        <div class="loading" id="whatsappLoading">
+            ⏳ در حال باز کردن واتساپ...
+        </div>
+        
+        <button class="reset-btn" onclick="resetAll()" style="margin-top:10px;">
+            ❤️ دوباره برنامه‌ریزی کنیم
+        </button>
+    </div>
+
+</div>
+
+<script>
+    // ---------- متغیرهای وضعیت ----------
+    let selectedPlace = '';
+    let selectedStartDay = null;
+    let selectedEndDay = null;
+    let isStartSelection = true;
+
+    const daysOfWeek = ['شنبه', 'یک‌شنبه', 'دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنج‌شنبه', 'جمعه'];
+    const YOUR_PHONE = '989125438730'; // شماره شما (بدون صفر اول)
+
+    // ---------- توابع تغییر صفحه ----------
+    function showPage(pageId) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById(pageId).classList.add('active');
+    }
+
+    // ---------- دکمه "نه" ----------
+    function handleNo() {
+        const msg = document.getElementById('noMessage');
+        msg.textContent = '😤 تو فقط میتونی آره رو انتخاب کنی!';
+        msg.style.color = '#e53e3e';
+        const btn = document.getElementById('noBtn');
+        btn.style.transform = 'scale(0.9)';
+        setTimeout(() => { btn.style.transform = ''; }, 200);
+    }
+
+    // ---------- رفتن به صفحه 2 (آره) ----------
+    function goToPage2() {
+        showPage('page2');
+    }
+
+    // ---------- انتخاب مکان ----------
+    function selectPlace(place) {
+        selectedPlace = place;
+        showPage('page3');
+        renderDays();
+    }
+
+    // ---------- رندر دکمه‌های روزها ----------
+    function renderDays() {
+        const grid = document.getElementById('dayGrid');
+        grid.innerHTML = '';
+        daysOfWeek.forEach((day, index) => {
+            const btn = document.createElement('button');
+            btn.className = 'btn btn-day';
+            btn.textContent = day;
+            btn.dataset.index = index;
+            btn.onclick = function() { selectDay(index); };
+            grid.appendChild(btn);
+        });
+        selectedStartDay = null;
+        selectedEndDay = null;
+        isStartSelection = true;
+        updateDayDisplay();
+        document.getElementById('confirmDaysBtn').disabled = true;
+    }
+
+    // ---------- انتخاب روز (شروع یا پایان) ----------
+    function selectDay(index) {
+        const btns = document.querySelectorAll('.day-grid .btn');
+
+        if (selectedStartDay === index || selectedEndDay === index) {
+            if (selectedStartDay === index && !isStartSelection) {
+                return;
+            }
+            if (selectedEndDay === index && isStartSelection) {
+                return;
+            }
+        }
+
+        if (isStartSelection) {
+            if (selectedEndDay !== null && index > selectedEndDay) {
+                alert('⚠️ روز شروع باید قبل از روز پایان باشه!');
+                return;
+            }
+            selectedStartDay = index;
+            isStartSelection = false;
+            btns.forEach((btn, i) => {
+                btn.classList.remove('selected', 'btn-start', 'btn-end');
+                if (i === selectedStartDay) {
+                    btn.classList.add('selected', 'btn-start');
+                } else if (i === selectedEndDay) {
+                    btn.classList.add('selected', 'btn-end');
+                }
+            });
+        } else {
+            if (selectedStartDay !== null && index < selectedStartDay) {
+                alert('⚠️ روز پایان باید بعد از روز شروع باشه!');
+                return;
+            }
+            selectedEndDay = index;
+            isStartSelection = true;
+            btns.forEach((btn, i) => {
+                btn.classList.remove('selected', 'btn-start', 'btn-end');
+                if (i === selectedStartDay) {
+                    btn.classList.add('selected', 'btn-start');
+                } else if (i === selectedEndDay) {
+                    btn.classList.add('selected', 'btn-end');
+                }
+            });
+        }
+
+        updateDayDisplay();
+        document.getElementById('confirmDaysBtn').disabled = (selectedStartDay === null || selectedEndDay === null);
+    }
+
+    // ---------- آپدیت نمایش روزها ----------
+    function updateDayDisplay() {
+        document.getElementById('startDayDisplay').textContent = 
+            selectedStartDay !== null ? daysOfWeek[selectedStartDay] : '-';
+        document.getElementById('endDayDisplay').textContent = 
+            selectedEndDay !== null ? daysOfWeek[selectedEndDay] : '-';
+    }
+
+    // ---------- تایید روزها و رفتن به نتیجه ----------
+    function confirmDays() {
+        if (selectedStartDay === null || selectedEndDay === null) {
+            alert('لطفاً هر دو روز (شروع و پایان) رو انتخاب کن!');
+            return;
+        }
+        const startName = daysOfWeek[selectedStartDay];
+        const endName = daysOfWeek[selectedEndDay];
+        document.getElementById('resultDays').textContent = 
+            `از ${startName} تا ${endName}`;
+        document.getElementById('resultPlace').textContent = selectedPlace;
+        showPage('page4');
+    }
+
+    // ---------- ارسال به واتساپ ----------
+    function sendToWhatsApp() {
+        const startName = daysOfWeek[selectedStartDay];
+        const endName = daysOfWeek[selectedEndDay];
+        
+        // ساخت پیام
+        const message = `🌸 *سلام پوریا جونم!* 🌸\n\n` +
+                       `📅 برنامه قرار ما:\n` +
+                       `📍 مکان: *${selectedPlace}*\n` +
+                       `📆 روزها: *از ${startName} تا ${endName}*\n\n` +
+                       `💕 منتظرتم تا با هم بریم! آماده باش 🥳`;
+
+        // کدگذاری پیام برای لینک واتساپ
+        const encodedMessage = encodeURIComponent(message);
+        
+        // ساخت لینک واتساپ با شماره شما
+        const whatsappURL = `https://wa.me/${YOUR_PHONE}?text=${encodedMessage}`;
+        
+        // نمایش لودینگ
+        const loading = document.getElementById('whatsappLoading');
+        loading.classList.add('show');
+        
+        // باز کردن واتساپ بعد از 1 ثانیه
+        setTimeout(() => {
+            // باز کردن لینک واتساپ در تب جدید
+            window.open(whatsappURL, '_blank');
+            loading.classList.remove('show');
+            
+            // پیام موفقیت
+            alert('✅ لینک واتساپ باز شد!\n' +
+                  'اگر واتساپ نصب داری، پیام رو می‌بینی.\n' +
+                  'فقط دکمه ارسال رو بزن تا برام بفرستی ❤️');
+        }, 1000);
+    }
+
+    // ---------- ریست کامل ----------
+    function resetAll() {
+        selectedPlace = '';
+        selectedStartDay = null;
+        selectedEndDay = null;
+        isStartSelection = true;
+        document.getElementById('noMessage').textContent = '';
+        document.getElementById('confirmDaysBtn').disabled = true;
+        document.getElementById('whatsappLoading').classList.remove('show');
+        showPage('page1');
+    }
+
+    // ---------- جلوگیری از حرکت صفحه هنگام کلیک ----------
+    document.addEventListener('touchmove', function(e) {
+        // جلوگیری از اسکرول اضافی
+    }, { passive: true });
+</script>
+
+</body>
+</html>
